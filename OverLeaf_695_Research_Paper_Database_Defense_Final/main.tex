@@ -1,0 +1,317 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,array,amsmath,listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\graphicspath{{figures/}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,aboveskip=6pt,belowskip=6pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\pagestyle{plain}
+\title{Optimizing Access Time in Relational Databases Using Indexing and Query Optimization}
+\author{\IEEEauthorblockN{Dinesh Seveti}\IEEEauthorblockA{Department of Computer Science\\St. Cloud State University\\CSCI 695 --- Fall 2026}}
+\maketitle
+\begin{abstract}
+An index can change the way a relational database executes a query, but an index-based plan does not necessarily reduce elapsed execution time. This paper evaluates that distinction using PostgreSQL 17.12 and public New York City yellow-taxi records. The experiment loads 3,475,226 trip records and 265 taxi-zone records, then evaluates five fixed queries under two configurations: primary-key indexes only and primary-key indexes plus three workload-oriented B-tree indexes. Each query receives one unrecorded warm-up execution and five measured executions per configuration. JSON execution plans, buffer counters, execution times, and index sizes provide the evidence. Median execution-time ratios are 10.74, 224.76, 74.97, 0.98, and 1,626.49 for the five queries, respectively. The join-and-sum query shows no clear improvement: its timing ranges overlap, and its indexed plan still visits 30,010 heap blocks. The results support workload-specific index selection, especially for index-only counts and ordered limited retrieval. They also demonstrate why cache behavior, projection requirements, storage overhead, and measurement variability must accompany reported speedups. This is a single-environment observational experiment; it does not isolate cache effects or establish general performance guarantees.
+\end{abstract}
+\begin{IEEEkeywords}
+PostgreSQL, indexing, query optimization, B-tree, execution plans, database performance
+\end{IEEEkeywords}
+\section{Introduction}
+Relational applications repeatedly filter records, combine related tables, calculate summaries, and retrieve ordered results. As tables grow, evaluating these operations through complete scans can require examining far more data than the application ultimately returns. An index supplies an alternative access structure, but the existence of that structure alone does not establish whether a query will become faster. The selected physical plan and the amount of table data required by that plan both matter.
+
+This study investigates the research question stated in the project proposal: \emph{How do indexing and query optimization techniques affect data access time in relational databases?} It operationalizes access time as the execution time reported by PostgreSQL's instrumented execution plan. It examines the optimizer's decisions before and after indexes become available, rather than implementing a new optimizer or manually forcing a preferred plan.
+
+The public dataset replaces the generated sample data originally proposed. Real taxi records provide a substantial table, repeated locations, timestamps, and monetary values. A separate lookup table supports a relational join. The experiment retains the same input records and SQL statements across configurations so that the comparison concerns available access paths rather than changes in query meaning.
+
+Three questions guide the analysis. First, which query shapes benefit from the tested indexes? Second, what plan changes and buffer counters explain the observed differences? Third, what storage and methodological limitations qualify those differences? A particularly useful comparison is between counting trips at one pickup location and joining those trips to a location name while summing their total amounts. Both identify the same trips, but they require different data from storage.
+
+The contribution is a reproducible case study with original measurements and visualizations. It connects five query shapes to their observed plans, reports all measured timing ranges, and identifies a case where using an index did not materially improve performance. The study also separates primary-key storage from the additional indexes and distinguishes PostgreSQL shared-buffer reads from proven physical disk reads. These distinctions keep the findings proportional to the evidence.
+
+The remainder of the paper reviews relevant concepts, describes the data and procedure, specifies the workload, presents results, and discusses practical implications and threats to validity. All result tables and figures are constructed from this experiment; external sources supply background and dataset provenance.
+\clearpage
+\section{Literature Review}
+\subsection{Access Paths and Cost-Based Planning}
+Selinger et al. describe access-path selection in System R for single-relation queries and joins \cite{selinger1979}. Their work establishes an important separation between a declarative request and the physical strategy chosen to satisfy it. The present experiment uses this distinction as its organizing idea: a SQL statement remains fixed while the available access structures change. The question is not whether SQL text becomes shorter, but whether a different physical plan performs less work under the observed conditions.
+
+A planner's estimated cost should not be interpreted as a measured duration. Estimated work supports selection among candidate plans; actual timing records describe one execution under particular conditions. This study therefore retains both the plan structure and the measured execution time. It avoids declaring the indexed configuration successful solely because the optimizer selected an index.
+
+\subsection{Index-Only Access and Required Columns}
+PostgreSQL documents index-only scans as an opportunity to obtain required values from the index while checking visibility through the visibility map \cite{pgonly}. An ordinary index scan may need heap access, and an index-only node can still report heap fetches. The relevant evidence in this experiment is therefore the observed \code{Heap Fetches} counter, not just the node's name.
+
+This distinction motivates Q1 and Q4. Q1 asks only for the count of entries satisfying a pickup-zone predicate. Q4 also needs the trip amounts used in a sum. The tested zone index does not store those amounts. Comparing these queries allows the results to show how projection and aggregation requirements affect storage access, even when the filtering attribute and qualifying record set are similar.
+
+\subsection{Multicolumn Indexes and Ordering}
+Multicolumn B-tree indexes can support predicates involving their leading columns \cite{pgmulti}. The composite index in this study begins with pickup zone and then includes pickup time and trip identifier. This ordering matches a location equality condition followed by a time range or ordered retrieval.
+
+PostgreSQL also describes the use of B-tree order to satisfy \code{ORDER BY}, particularly when combined with \code{LIMIT} \cite{pgorder}. Q5 tests this opportunity directly: it asks for only 100 records in a specified order. The study checks whether the indexed plan eliminates a separate sort and stops after the required output, rather than assuming that any multicolumn index must improve every query.
+
+\subsection{Execution Evidence and Measurement}
+PostgreSQL's \code{EXPLAIN ANALYZE} executes a statement and reports observed plan information. Its \code{BUFFERS} option adds buffer activity, and JSON output allows programmatic analysis \cite{pgexplain}. These tools make it possible to connect timing changes with actual scan choices. Instrumentation itself adds overhead; the paper consequently reports instrumented server execution time and does not equate it with application response time.
+
+A buffer hit means that PostgreSQL found a requested block in its shared buffers. A shared-buffer read does not by itself establish a physical storage-device read, because the operating system may cache the requested data. The saved counters describe access behavior at the database-buffer layer. They are not a measurement of network traffic or a direct count of storage-device operations.
+
+\subsection{From Mechanism to an Empirical Claim}
+A useful experiment must distinguish an available optimization from its actual use. The three added definitions express possible access paths; the saved JSON reveals which path each query actually selects. This distinction is especially relevant when several indexes overlap. A composite definition might be suitable for a query, but the optimizer may choose a narrower index or a table scan under different estimates and conditions.
+
+The present comparison also separates three questions that are often conflated: whether fewer records qualify, whether fewer table blocks are needed, and whether execution finishes sooner. The first concerns predicate selectivity, the second concerns physical access, and the third concerns the measured outcome. Q4 makes these distinctions concrete because a minority of records qualifies while a large number of heap blocks is still visited. None of these measures alone is a complete replacement for the others.
+
+Similarly, an ordered limited query and an aggregate query request different kinds of work. A limit can permit early termination when access order matches the requested output. A count or sum normally must account for every qualifying record. The study therefore interprets its five statements separately rather than reporting one average speedup that hides their different semantics.
+
+\subsection{Position of This Study}
+The reviewed material explains mechanisms and measurement tools. This project applies them to a fixed public dataset and a small workload, producing its own plans, measurements, and charts. It does not claim a new indexing algorithm, exhaustive index tuning, or a statistically representative benchmark of PostgreSQL installations.
+
+The empirical value lies in comparing different outcomes within one experiment. Large improvements for selective or limited queries coexist with a join-and-sum query whose median remains approximately unchanged. Rather than treating this as an unsuccessful experiment, the analysis uses it to identify the difference between locating matching records and retrieving the values those records contain.
+\clearpage
+\section{Methodology}
+\subsection{Public Data and Preparation}
+The source is the NYC Taxi and Limousine Commission's January 2025 yellow-taxi Parquet file and taxi-zone lookup CSV \cite{tlc}. The supplied Parquet metadata reports 3,475,226 records. The lookup import contains 265 rows. Python, pandas, and PyArrow select eight trip attributes, rename them consistently, and export a 225.73 MB CSV using decimal megabytes. The input records are not duplicated or synthesized.
+
+The selected attributes have no missing values in the preparation report. This does not establish that every value is valid: negative amounts, unusual timestamps, and other anomalies were not systematically profiled or removed. All records were retained. Thus, the population is the contents of the January-named source file, not a separately validated population of only January pickups. The queries themselves impose explicit time bounds when required.
+
+\begin{table}[ht]
+\caption{Imported Data and Database Structure}
+\label{tab:data}\centering\footnotesize
+\begin{tabular}{p{.28\columnwidth}p{.62\columnwidth}}\toprule
+Item & Recorded implementation \\\midrule
+Trips & 3,475,226 rows; generated trip identifier primary key \\
+Zone lookup & 265 rows; location identifier primary key \\
+Selected fields & Pickup/drop-off time and zone; distance; fare; total amount; payment type \\
+Null values & Zero in each selected source attribute \\
+Relationships & Join on trip pickup-zone ID and zone location ID; no declared foreign key \\
+Data changes & Column selection and renaming; no row filtering \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/01_dataset_count.jpg}
+\caption{Original terminal evidence of the source-file row count. The preparation retained all 3,475,226 records.}\label{fig:source}
+\end{figure}
+\subsection{Experimental Environment}
+PostgreSQL runs in a Docker container inside GitHub Codespaces. A named volume stores database files. The captured version is PostgreSQL 17.12, Debian build, x86-64. Table~\ref{tab:environment} reports the saved settings. CPU model, assigned CPU quota, total available memory, and storage characteristics were not captured; they are therefore not assumed. The \code{effective\_cache\_size} value is a planner setting, not a measured allocation of memory.
+
+\begin{table}[ht]\caption{Recorded PostgreSQL Environment}\label{tab:environment}\centering\footnotesize
+\begin{tabular}{ll}\toprule Setting & Value \\\midrule
+PostgreSQL version & 17.12, 64-bit \\
+Shared buffers & 128 MB \\
+Work memory & 4 MB \\
+Max. parallel workers per gather & 2 \\
+Random page cost & 4 \\
+Effective cache size & 4 GB \\
+Reported trip table size & 309 MB \\
+Reported trip index size & 290 MB \\\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/07_environment.jpg}
+\caption{Captured database version, settings, and relation sizes. Table~\ref{tab:environment} transcribes the values for readability.}\label{fig:environment}
+\end{figure}
+\subsection{Procedure and Controls}
+The baseline retains primary-key indexes but has no additional performance indexes. After loading both tables, \code{ANALYZE} updates planner statistics. Five queries execute in fixed Q1--Q5 order. For each query, the first execution is discarded as a warm-up and five subsequent executions are saved. All three additional indexes are then created, and the same procedure runs under the indexed configuration.
+
+Each execution launches \code{psql} through Docker and requests \code{EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)}. The script extracts the JSON \code{Execution Time} and \code{Planning Time}; the execution comparisons exclude client startup, Docker command overhead, and planning time. Each measured plan is retained separately. The procedure produces 25 measured plans per configuration, or 50 in total, plus ten discarded warm-ups.
+
+No manual cache flush, server restart, forced scan setting, or controlled workload isolation was performed between phases. The method is best described as repeated execution under uncontrolled cache conditions, not a controlled warm-cache or cold-cache benchmark. All three indexes are available together; their independent causal contributions are not isolated.
+\clearpage
+\section{Workload and Analysis Design}
+\subsection{Five Fixed Query Shapes}
+Table~\ref{tab:workload} specifies the workload. Zone 132 is held constant rather than selecting a different location after examining performance. SQL equality and half-open time ranges provide reproducible predicates. Q5 orders by time and then trip identifier so ties have an explicit secondary key.
+
+\begin{table}[ht]\caption{Experimental Query Workload}\label{tab:workload}\centering\footnotesize
+\begin{tabular}{lp{.81\columnwidth}}\toprule Query & Operation \\\midrule
+Q1 & Count all trips with pickup-zone ID 132. \\
+Q2 & Count pickups on January 15, 2025, from 12:00 inclusive to 13:00 exclusive. \\
+Q3 & Count trips and sum total amounts for zone 132 on January 15, with January 16 as the exclusive upper bound. \\
+Q4 & Join trips to zones for location 132; group by zone name; count trips and sum total amounts. \\
+Q5 & Retrieve trip ID, pickup time, and total amount for zone 132; order by pickup time descending, then ID descending; limit to 100. \\\bottomrule\end{tabular}\end{table}
+
+Q1 and Q4 both qualify 146,137 trip records, or 4.21\% of the loaded population. Their different output requirements make them useful counterpoints. Q2's indexed scan reports 6,312 matching entries. Q3's indexed bitmap heap scan reports 4,093 rows. Q5 returns 100 rows; that limit does not imply that its baseline examined only 100 rows.
+
+The join is intentionally simple: its filtered dimension side returns one zone. It is a join-and-aggregation case, not a comprehensive evaluation of multiway join ordering. The workload also omits concurrent transactions, updates, and application network requests. These choices keep the experimental interpretation focused on read access.
+
+\subsection{Added B-tree Indexes}
+The performance configuration adds the following definitions. PostgreSQL's default index method for these statements is B-tree. The single-zone index is narrower than the composite index; retaining both lets the optimizer select among available structures, although it creates overlapping storage.
+\begin{lstlisting}[language=SQL]
+CREATE INDEX idx_trips_pickup_zone
+ON trips (pickup_zone_id);
+
+CREATE INDEX idx_trips_pickup_time
+ON trips (pickup_time);
+
+CREATE INDEX idx_trips_zone_time_id
+ON trips
+(pickup_zone_id, pickup_time DESC, trip_id DESC);
+\end{lstlisting}
+
+The composite index places the equality-filter column first. Time and identifier ordering then align with Q5's ordered retrieval. The index does not include \code{total\_amount}; the experiment therefore does not test a covering index for fare aggregation. No existing primary-key index is removed.
+
+\subsection{Representative SQL}
+The following statements show the exact time-range count and ordered retrieval. The complete five-query workload is included in \code{experiment/sql/queries.sql} in the project package.
+\begin{lstlisting}[language=SQL]
+-- Q2
+SELECT COUNT(*)
+FROM trips
+WHERE pickup_time >= '2025-01-15 12:00:00'
+  AND pickup_time <  '2025-01-15 13:00:00';
+
+-- Q5
+SELECT trip_id, pickup_time, total_amount
+FROM trips
+WHERE pickup_zone_id = 132
+ORDER BY pickup_time DESC, trip_id DESC
+LIMIT 100;
+\end{lstlisting}
+The half-open bounds in Q2 include the start of the hour and exclude its end. Q5 deliberately retains amount values in its projection, so its indexed path remains an ordinary index scan rather than the index-only count mechanism tested by Q1 and Q2.
+
+\subsection{Summary Measures}
+For query $q$, let $B_q$ and $I_q$ denote median execution time across the five measured baseline and indexed runs. The reported ratio and percentage reduction are
+\begin{equation}
+S_q=\frac{B_q}{I_q},\qquad
+R_q=100\left(1-\frac{I_q}{B_q}\right).
+\end{equation}
+A ratio below one or negative reduction indicates a higher indexed median. These are ratios of medians, not averages of per-run ratios; the runs are not paired observations. Minimum, maximum, and sample standard deviation describe variation without implying statistical significance.
+
+Buffer summaries use root-plan counters to avoid double-counting parent and child values. Each counter is summarized by its median across runs. Index storage uses captured byte counts converted to MiB by dividing by $2^{20}$. Raw JSON, CSV summaries, and plot scripts accompany the paper, allowing its tables and figures to be checked independently of terminal screenshots.
+\clearpage
+\section{Experimental Results}
+\subsection{Execution Time and Variability}
+Table~\ref{tab:times} reports the central comparison. Q1, Q2, Q3, and Q5 have lower indexed medians. Q4 changes from 251.174 to 255.012 ms, a 1.53\% increase. This small observed difference is not evidence of a general index penalty: the five-run ranges overlap substantially.
+
+\begin{table}[ht]\caption{Median Execution Times and Ratios (Five Runs)}\label{tab:times}\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+ & Baseline & Indexed & Ratio & Reduction \\
+ & (ms) & (ms) & ($B/I$) & (\%) \\\midrule
+Q1 & 219.512 & 20.436 & 10.74 & 90.69 \\
+Q2 & 218.919 & 0.974 & 224.76 & 99.56 \\
+Q3 & 222.347 & 2.966 & 74.97 & 98.67 \\
+Q4 & 251.174 & 255.012 & 0.98 & $-1.53$ \\
+Q5 & 247.226 & 0.152 & 1626.49 & 99.94 \\\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{query_times.pdf}
+\caption{Median instrumented execution times. The logarithmic axis makes submillisecond results visible alongside full-scan times. Original chart from saved measurements.}\label{fig:times}
+\end{figure}
+
+Figure~\ref{fig:times} shows how differently the same index configuration affects the queries. The high Q5 ratio corresponds to an absolute reduction of about 247 ms, not a claim that the complete application becomes 1,626 times faster. Client startup and planning are outside this execution-time measure. Ratios involving very small denominators should always be interpreted together with absolute times.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{variability.pdf}
+\caption{All five measured executions per query and configuration. Each point is one observation; the axis is logarithmic.}\label{fig:variation}
+\end{figure}
+
+\begin{table}[ht]\caption{Observed Execution-Time Ranges (ms)}\label{tab:range}\centering\footnotesize
+\begin{tabular}{lrr}\toprule Query & Baseline min--max & Indexed min--max \\\midrule
+Q1 & 200.184--240.092 & 16.533--36.805 \\
+Q2 & 186.953--305.047 & 0.964--1.661 \\
+Q3 & 197.345--225.753 & 2.944--4.019 \\
+Q4 & 244.628--286.356 & 249.283--271.435 \\
+Q5 & 217.520--274.848 & 0.151--0.192 \\\bottomrule\end{tabular}\end{table}
+
+Figure~\ref{fig:variation} and Table~\ref{tab:range} preserve the variation concealed by a single median. Baseline Q2 has the largest sample standard deviation, 46.337 ms. Q4 has standard deviations of 17.048 ms and 8.597 ms in the baseline and indexed phases. Its median difference is only 3.838 ms. With five observations per phase and no randomized phase ordering, no significance claim is made.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/02_baseline_and_counts.jpg}
+\caption{Original baseline execution trace, including imported table counts and all five measured times for each query.}\label{fig:baseline-evidence}
+\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/03_indexed_timings.jpg}
+\caption{Original indexed execution trace. The scripts save the individual measurements used in Table~\ref{tab:times}.}\label{fig:index-evidence}
+\end{figure}
+The completed indexed runs are recorded in the supplied terminal evidence as well as JSON plans. The paper uses numeric tables and vector charts for legibility; the original screenshots remain in the accompanying evidence folder, mapped by content rather than their numeric filenames.
+\clearpage
+\subsection{Plan Changes and Buffer Activity}
+All baseline trip access paths use sequential scans; several are parallel-aware. The saved plan's node name is \code{Seq Scan}, but this should not be mistaken for proof that only one process performed the scan. Indexed access differs by query, as summarized in Table~\ref{tab:plans}.
+
+\begin{table}[ht]\caption{Observed Trip Access Paths}\label{tab:plans}\centering\footnotesize
+\begin{tabular}{lp{.68\columnwidth}}\toprule Query & Indexed access and additional evidence \\\midrule
+Q1 & Index Only Scan, pickup-zone index; zero heap fetches in run 1 \\
+Q2 & Index Only Scan, pickup-time index; zero heap fetches in run 1 \\
+Q3 & Bitmap Heap Scan over composite index; 1,043 exact heap blocks in run 1 \\
+Q4 & Bitmap Heap Scan over zone index; 30,010 exact heap blocks in run 1 \\
+Q5 & Index Scan over composite index; Limit returns 100 rows with no Sort node \\\bottomrule\end{tabular}\end{table}
+
+Q1 reads qualifying entries from the narrow zone index. Q2 obtains its time-range count from the time index. Zero heap fetches in the inspected indexed plans explain why these count operations avoid the substantial table access required by the baseline. The counts are still computed over qualifying entries; an ordinary B-tree does not store the final query answer as a precomputed aggregate.
+
+Q3 uses the composite index to build a bitmap for its combined location and date conditions. It then visits the heap to obtain amount values. Its qualifying set is small enough that the saved indexed run visits 1,043 exact heap blocks, with no lossy blocks. This is a different mechanism from index-only access, even though both have substantially lower measured execution times.
+
+\begin{table}[ht]\caption{Median Root-Plan Shared-Buffer Counters}\label{tab:buffers}\centering\footnotesize
+\begin{tabular}{llrr}\toprule Query & Phase & Hits & Reads \\\midrule
+Q1 & Baseline & 2944 & 36576 \\ & Indexed & 128 & 0 \\
+Q2 & Baseline & 3520 & 36000 \\ & Indexed & 598 & 0 \\
+Q3 & Baseline & 4096 & 35424 \\ & Indexed & 1066 & 0 \\
+Q4 & Baseline & 4675 & 34848 \\ & Indexed & 2 & 30137 \\
+Q5 & Baseline & 5374 & 34272 \\ & Indexed & 96 & 0 \\\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{buffer_activity.pdf}
+\caption{Sum of separately computed median shared hits and reads. These are buffer-access counters, not unique blocks or proven physical disk operations.}\label{fig:buffers}
+\end{figure}
+
+Q4's indexed plan retains a nested-loop join and hashed aggregation. Although only 4.21\% of trips qualify, the inspected bitmap heap scan visits 30,010 exact heap blocks. This wide table footprint helps explain why locating rows through the index fails to remove most of the data-access work. The root reports 30,137 reads, including index and lookup activity. The 265-row zone table continues to use a small sequential scan.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/04_execution_plans.jpg}
+\caption{Original scan-summary evidence. Parallel awareness and heap-fetch details are taken from the full JSON plans, not this abbreviated terminal listing.}\label{fig:plan-evidence}
+\end{figure}
+Q5's baseline uses sorting of qualifying trips, including top-N heapsort in the inspected plan. Its indexed plan instead produces the requested order directly and returns 100 rows. The low indexed time is consistent with avoiding both the full trip scan and the separate ordering operation. These plan observations support the performance interpretation; they do not isolate cache, CPU, and I/O contributions quantitatively.
+\clearpage
+\section{Discussion}
+\subsection{Why Predicate Selectivity Is Not Enough}
+The contrast between Q1 and Q4 is the central finding. Both identify 146,137 trips, but Q1 requires no amount values from the heap in its observed indexed execution. Q4 must obtain them to calculate its sum, join them to the zone name, and aggregate them. A query's qualifying-row percentage is therefore an incomplete description of its access cost. The physical spread of matching rows and the columns needed after filtering also matter.
+
+The Q4 evidence suggests that retrieving many scattered values can retain a large heap footprint. Its indexed bitmap heap scan visits 30,010 blocks even though the selected record fraction is modest. This observation supports a workload-specific explanation, not a recommendation to disable the optimizer. The planner selected a different path, and the measured timing remained approximately unchanged under this run sequence.
+
+\subsection{Storage Trade-Off}
+Figure~\ref{fig:storage} separates the additional structures from the existing primary-key index. The zone index occupies 24,166,400 bytes (23.05 MiB), the time index 60,481,536 bytes (57.68 MiB), and the composite index 140,967,936 bytes (134.44 MiB). Together, the added indexes occupy 225,615,872 bytes, or 215.16 MiB. The primary-key index occupies another 78,077,952 bytes (74.46 MiB).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{index_sizes.pdf}
+\caption{Measured index sizes, including the pre-existing primary-key index. The three performance indexes add 215.16 MiB.}\label{fig:storage}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/05_index_sizes.jpg}
+\caption{Original byte-count capture underlying the storage chart. The primary-key index is reported separately from the added structures.}\label{fig:size-evidence}
+\end{figure}
+The composite index is largest because it stores additional key attributes. Its presence benefits ordered limited retrieval, but that benefit must be assessed against the application's actual frequency of such queries. The experiment measures storage after index creation, not insert or update overhead. It therefore cannot quantify the maintenance cost imposed on a transactional workload.
+
+The narrow zone index overlaps the composite index's leading column. The observed Q1 plan selects the narrow index. This makes the overlap relevant rather than automatically erroneous: a smaller structure can offer a useful access path. Nevertheless, the experiment does not compare the full indexed configuration against alternatives that omit one structure, so it cannot establish that all three are jointly optimal.
+
+\subsection{Cache and Parallelism}
+The baseline repeatedly reports many shared reads, while four indexed queries report zero median reads. The trip table is larger than the configured 128 MB shared-buffer pool. A single discarded warm-up consequently does not establish that the entire relevant working set remains resident. Index creation and sequential phase order may also influence subsequent cache contents.
+
+Shared-buffer reads may be satisfied by operating-system cache. The results cannot distinguish that case from storage-device access, because no device-level measurements were collected. The correct claim is reduced database-buffer access for several queries, accompanied by lower instrumented execution time, under the recorded conditions.
+
+Some baseline plans launch two parallel workers whereas the inspected indexed paths are nonparallel. The comparison therefore includes optimizer-selected parallelism as part of the physical-plan change. It is not a controlled measurement of an index with every other execution detail held constant.
+
+\subsection{Practical Interpretation}
+The tested configuration is effective for this workload's counts, narrow combined predicate, and top-100 retrieval. The join-and-sum result cautions against treating every index use as a performance improvement. A practical tuning workflow should examine the required columns, the actual plan, absolute times, variation, and storage together.
+
+A covering index that includes total amount is a plausible future test for Q4, but it was not created or measured here. Similarly, physical reordering and alternative queries would introduce new experimental conditions. They should be evaluated as separate interventions rather than presented as outcomes of the current experiment.
+\clearpage
+\section{Threats to Validity and Reproducibility}
+\subsection{Scope and Measurement Limits}
+The evidence comes from one source file, one location predicate, one date window for each range query, five SQL statements, and one Codespaces deployment. Results need not transfer to other distributions, hardware, PostgreSQL releases, concurrent workloads, or write-heavy applications. Only one database size was measured; dataset-size scaling remains future work rather than a completed result.
+
+Phase order is fixed: all baseline measurements precede index creation and the indexed measurements. The phases are not randomized or interleaved. Caches are not reset, background resource contention is not measured, and hardware quotas are not recorded. Accordingly, the study associates observed improvements with the complete configuration and execution sequence; it does not estimate an isolated causal effect of each index.
+
+Five measured executions describe only limited variability. They do not provide an adequate basis for broad distributional or significance claims. Q4 is reported as showing no clear improvement in these observations, rather than as a proven regression. Submillisecond indexed values, especially Q5, also make ratios sensitive to instrumentation overhead and timing resolution.
+
+All input rows were retained, and there was no comprehensive data-quality audit. Foreign-key consistency was not enforced. Floating-point storage was used for fare values, so aggregate sums can vary slightly with evaluation order. JSON plans establish successful execution and observed operator behavior, but complete output equality between configurations was not captured as a separate test. No claim of independently verified result equivalence is made.
+
+\subsection{Reproducible Artifacts}
+The accompanying experiment includes preparation, benchmark, analysis, and plotting scripts; schema, query, index, environment, and selectivity SQL; 50 measured JSON plans; timing CSVs; and original plots. Raw public data can be obtained from the source rather than committed to the repository. The Overleaf package contains the paper, bibliography, vector figures, and original screenshot evidence with a content map.
+
+Reproduction should retain the same query text, record counts, PostgreSQL major version, and distinction between primary-key-only and additional-index configurations. A fresh baseline requires a fresh schema or removal of only the three performance indexes before running the baseline phase. Merely rerunning a command labelled ``baseline'' after index creation would not reproduce the baseline condition.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{evidence/06_performance_comparison.jpg}
+\caption{Original summary calculation using medians, ratios of medians, and percentage reductions. Negative reduction for Q4 is retained.}\label{fig:summary-evidence}
+\end{figure}
+\section{Conclusion}
+This project evaluated indexing and optimizer-selected execution plans using 3,475,226 public taxi-trip records and 265 zone records. Adding three B-tree indexes was associated with substantially lower median execution times for four of five queries. Index-only counts, combined filtering, and ordered retrieval with a limit exhibited distinct mechanisms of improvement. The join-and-sum query retained a large heap footprint and showed no clear timing benefit.
+
+The research question is answered conditionally: indexing can reduce access time when the chosen structure reduces the work required by the query, but available indexes and index-based plans alone do not guarantee lower elapsed time. The measured gains must be interpreted with storage overhead, required values, cache state, parallelism, and variation. Future work should randomize phase order, capture hardware, verify result equivalence, increase repetitions, and test independent and covering-index configurations.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
