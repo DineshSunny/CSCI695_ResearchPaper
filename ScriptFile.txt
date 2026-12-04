@@ -1,0 +1,373 @@
+Script started on 2026-12-04 11:42:47+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="218" LINES="15"]
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec csci695-postgres pg_isready -U postgres -d taxi_research[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec csci695-postgres pg_isready -U postgres -d taxi_research
+[?2004l/var/run/postgresql:5432 - accepting connections
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython -m pip install pandas pyarrow matplotlib[27mpython -m pip install pandas pyarrow matplotlib
+[?2004lCollecting pandas
+  Downloading pandas-3.1.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp314-cp314-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (80 kB)
+Collecting numpy>=2.3.3 (from pandas)
+  Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Requirement already satisfied: python-dateutil>=2.9.0 in /home/codespace/.local/lib/python3.14/site-packages (from pandas) (3.0.0)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.4.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: packaging>=20.0 in /home/codespace/.local/lib/python3.14/site-packages (from matplotlib) (26.3)
+Collecting pillow>=9 (from matplotlib)
+  Downloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: six>=1.6 in /home/codespace/.local/lib/python3.14/site-packages (from python-dateutil>=2.9.0->pandas) (1.17.0)
+Requirement already satisfied: tzdata in /home/codespace/.local/lib/python3.14/site-packages (from python-dateutil>=2.9.0->pandas) (2026.6)
+Downloading pandas-3.1.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/12.0 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m11.8/12.0 MB[0m [31m237.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m12.0/12.0 MB[0m [31m40.6 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading pyarrow-26.0.1-cp314-cp314-manylinux_2_28_x86_64.whl (55.1 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/55.1 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━[0m [32m48.0/55.1 MB[0m [31m240.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m [32m55.1/55.1 MB[0m [31m245.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m [32m55.1/55.1 MB[0m [31m245.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m [32m55.1/55.1 MB[0m [31m245.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m [32m55.1/55.1 MB[0m [31m245.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m [32m55.1/55.1 MB[0m [31m245.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m55.1/55.1 MB[0m [31m40.2 MB/s[0m  [33m0:00:01[0m
+[?25hDownloading matplotlib-3.11.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.0 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/11.0 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m10.7/11.0 MB[0m [31m223.5 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m11.0/11.0 MB[0m [31m31.2 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading contourpy-1.4.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.6 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/6.6 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m6.6/6.6 MB[0m [31m41.8 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.5 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.5/1.5 MB[0m [31m27.0 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/15.7 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m15.5/15.7 MB[0m [31m234.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m15.7/15.7 MB[0m [31m38.7 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/7.1 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m7.1/7.1 MB[0m [31m35.3 MB/s[0m  [33m0:00:00[0m
+[?25hDownloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Installing collected packages: pyparsing, pyarrow, pillow, numpy, kiwisolver, fonttools, cycler, pandas, contourpy, matplotlib
+[?25l[2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 1/10[0m [pyarrow][2K   [38;2;249;38;114m━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 2/10[0m [pillow][2K   [38;2;249;38;114m━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 2/10[0m [pillow][2K   [38;2;249;38;114m━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 2/10[0m [pillow][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m 3/10[0m [numpy][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m 5/10[0m [fonttools][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m [32m 7/10[0m [pandas][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━[0m [32m 9/10[0m [matplotlib][2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m10/10[0m [matplotlib]
+[?25h[1A[2KSuccessfully installed contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.5.5 pandas-3.1.2 pillow-13.0.0 pyarrow-26.0.1 pyparsing-3.3.3
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m26.2.2[0m[39;49m -> [0m[32;49m26.3[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49mpython -m pip install --upgrade pip[0m
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mls -lh data/[27mls -lh data/
+[?2004lls: cannot access 'data/': No such file or directory
+[?2004h[0;32m@DineshSunny [1;31m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ sl[K[Klks
+[?2004lbash: lks: command not found
+[?2004h[0;32m@DineshSunny [1;31m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ ls
+[?2004lREADME.md  ScriptFile.txt  taxi_zone_lookup.csv  yellow_tripdata_2025-01.parquet
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mmkdir -p data[27m
+[7mmv taxi_zone_lookup.csv yellow_tripdata_2025-01.parquet data/[27m[Amkdir -p data
+mv taxi_zone_lookup.csv yellow_tripdata_2025-01.parquet data/
+[?2004l[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython -c "import pyarrow.parquet as pq; print('Trip records:', pq.ParquetFile('data/yellow_tripdata_2025-01.parquet').metadata.num_rows)"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpython -c "import pyarrow.parquet as pq; print('Trip records:', pq.ParquetFile('data/yellow_tripdata_2025-01.parquet').metadata.num_rows)"
+[?2004lTrip records: 3475226
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mprintf '\ndata/*.parquet\ndata/*.csv\n.venv/\n__pycache__/\n' >> .gitignore[27m
+[7mmkdir -p scripts sql results figures paper[27m[A[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ printf '\ndata/*.parquet\ndata/*.csv\n.venv/\n__pycache__/\n' >> .gitignore
+mkdir -p scripts sql results figures paper
+[?2004l[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/prepare_data.py[27mpython scripts/prepare_data.py
+[?2004lTrip records: 3475226
+CSV size (MB): 225.73
+Missing values per column:
+pickup_time        0
+dropoff_time       0
+pickup_zone_id     0
+dropoff_zone_id    0
+trip_distance      0
+fare_amount        0
+total_amount       0
+payment_type       0
+dtype: int64
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 < sql/schema.sql[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 < sql/schema.sql
+[?2004lCREATE TABLE
+CREATE TABLE
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 -c "\copy taxi_zones FROM STDIN WITH (FORMAT csv, HEADER true)" < data/taxi[27m[7m_[27m[7mzone_lookup.csv[27m[A[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ docker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 -c "\copy taxi_zones FROM STDIN WITH (FORMAT csv, HEADER true)" < data/taxi_zone_lookup.csv
+[?2004lCOPY 265
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 -c "\copy trips(pickup_time,dropoff_time,pickup_zone_id,dropoff_zone_id,tri[27m[7mp[27m[7m_distance,fare_amount,total_amount,payment_type) FROM STDIN WITH (FORMAT csv, HEADER true)" < data/trips.csv[27m[Adocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 -c "\copy trips(pickup_time,dropoff_time,pickup_zone_id,dropoff_zone_id,trip_distance,fare_amount,total_amount,payment_type) FROM STDIN WITH (FORMAT csv, HEADER true)" < data/trips.csv
+[?2004lCOPY 3475226
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec csci695-postgres psql -U postgres -d taxi_research -c "ANALYZE trips; ANALYZE taxi_zones; SELECT 'trips' AS table_name, COUNT(*) FROM trips UNION AL[27m[7mL[27m[7m SELECT 'taxi_zones', COUNT(*) FROM taxi_zones;"[27m[A[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ docker exec csci695-postgres psql -U postgres -d taxi_research -c "ANALYZE trips; ANALYZE taxi_zones; SELECT 'trips' AS table_name, COUNT(*) FROM trips UNION ALL SELECT 'taxi_zones', COUNT(*) FROM taxi_zones;"
+[?2004lANALYZE
+ANALYZE
+ table_name |  count  
+------------+---------
+ trips      | 3475226
+ taxi_zones |     265
+(2 rows)
+
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/benchmark.py baseline[27mpython scripts/benchmark.py baseline
+[?2004lQ1: [200.184, 219.512, 219.94, 205.832, 240.092]
+Q2: [305.047, 230.691, 218.919, 186.953, 198.376]
+Q3: [197.345, 225.753, 199.963, 222.398, 222.347]
+Q4: [258.061, 286.356, 251.174, 244.628, 246.363]
+Q5: [250.468, 217.52, 274.848, 247.226, 219.336]
+Saved results to results/baseline
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 < sql/indexes.sql[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec -i csci695-postgres psql -U postgres -d taxi_research -v ON_ERROR_STOP=1 < sql/indexes.sql
+[?2004lCREATE INDEX
+CREATE INDEX
+CREATE INDEX
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/benchmark.py indexed[27mpython scripts/benchmark.py indexed
+[?2004lQ1: [16.533, 36.805, 20.436, 18.226, 25.955]
+Q2: [0.964, 0.974, 1.661, 1.045, 0.965]
+Q3: [2.966, 2.944, 2.985, 4.019, 2.966]
+Q4: [252.125, 271.435, 249.283, 255.012, 257.16]
+Q5: [0.151, 0.152, 0.191, 0.152, 0.192]
+Saved results to results/indexed
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ python - <<'PY'
+import json
+from pathlib import Path
+
+[7mdef walk(node):[27m
+[7m    if "Scan" in node["Node Type"]:[27m
+[7m        print(" ", node["Node Type"],[27m
+[7m              node.get("Relation Name", ""),[27m
+[7m              node.get("Index Name", ""))[27m
+[7m    for child in node.get("Plans", []):[27m
+[7m        walk(child)[27m
+
+[7mfor stage in ["baseline", "indexed"]:[27m
+[7m    print("\n" + stage.upper())[27m
+[7m    for number in range(1, 6):[27m
+[7m        print(f"Q{number}:")[27m
+[7m        path = Path(f"results/{stage}/Q{number}_run1.json")[27m[7m        walk(json.loads(path.read_text())["Plan"])[27m[7mPY[27m[A[A[A[A[A[A[A[A[A[A[A[Adef walk(node):
+    if "Scan" in node["Node Type"]:
+        print(" ", node["Node Type"],
+              node.get("Relation Name", ""),
+              node.get("Index Name", ""))
+    for child in node.get("Plans", []):
+        walk(child)
+
+for stage in ["baseline", "indexed"]:
+    print("\n" + stage.upper())
+    for number in range(1, 6):
+        print(f"Q{number}:")
+        path = Path(f"results/{stage}/Q{number}_run1.json")        walk(json.loads(path.read_text())["Plan"])PY
+[?2004l
+BASELINE
+Q1:
+  Seq Scan trips 
+Q2:
+  Seq Scan trips 
+Q3:
+  Seq Scan trips 
+Q4:
+  Seq Scan taxi_zones 
+  Seq Scan trips 
+Q5:
+  Seq Scan trips 
+
+INDEXED
+Q1:
+  Index Only Scan trips idx_trips_pickup_zone
+Q2:
+  Index Only Scan trips idx_trips_pickup_time
+Q3:
+  Bitmap Heap Scan trips 
+  Bitmap Index Scan  idx_trips_zone_time_id
+Q4:
+  Seq Scan taxi_zones 
+  Bitmap Heap Scan trips 
+  Bitmap Index Scan  idx_trips_pickup_zone
+Q5:
+  Index Scan trips idx_trips_zone_time_id
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec csci695-postgres psql -U postgres -d taxi_research --csv -c "SELECT indexrelname AS index_name, pg_relation_size(indexrelid) AS size_bytes FROM pg_s[27m[7mt[27m[7mat_user_indexes WHERE relname = 'trips' ORDER BY indexrelname;" > results/index_sizes.csv [27m
+[7mcat results/index_sizes.csv[27m[A[A[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ docker exec csci695-postgres psql -U postgres -d taxi_research --csv -c "SELECT indexrelname AS index_name, pg_relation_size(indexrelid) AS size_bytes FROM pg_stat_user_indexes WHERE relname = 'trips' ORDER BY indexrelname;" > results/index_sizes.csv
+cat results/index_sizes.csv
+[?2004lindex_name,size_bytes
+idx_trips_pickup_time,60481536
+idx_trips_pickup_zone,24166400
+idx_trips_zone_time_id,140967936
+trips_pkey,78077952
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/analyze_results.py[27mpython scripts/analyze_results.py
+[?2004l       baseline_ms  indexed_ms   speedup  reduction_pct
+query                                                  
+Q1         219.512      20.436    10.741         90.690
+Q2         218.919       0.974   224.763         99.555
+Q3         222.347       2.966    74.965         98.666
+Q4         251.174     255.012     0.985         -1.528
+Q5         247.226       0.152  1626.487         99.939
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/plot_results.py[27mpython scripts/plot_results.py
+[?2004lSaved chart in figures/
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/analyze_results.py[27mpython scripts/analyze_results.py
+[?2004l       baseline_ms  indexed_ms   speedup  reduction_pct
+query                                                  
+Q1         219.512      20.436    10.741         90.690
+Q2         218.919       0.974   224.763         99.555
+Q3         222.347       2.966    74.965         98.666
+Q4         251.174     255.012     0.985         -1.528
+Q5         247.226       0.152  1626.487         99.939
+
+Median shared-buffer activity:
+                shared_hits  shared_reads
+query stage                              
+Q1    baseline       2944.0       36576.0
+      indexed         128.0           0.0
+Q2    baseline       3520.0       36000.0
+      indexed         598.0           0.0
+Q3    baseline       4096.0       35424.0
+      indexed        1066.0           0.0
+Q4    baseline       4675.0       34848.0
+      indexed           2.0       30137.0
+Q5    baseline       5374.0       34272.0
+      indexed          96.0           0.0
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/plot_results.py[27mpython scripts/plot_results.py
+[?2004lSaved chart in figures/
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research < sql/environment.sql > results/environment.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec -i csci695-postgres psql -U postgres -d taxi_research < sql/environment.sql > results/environment.txt
+[?2004l[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mcat results/environment.txt[27mcat results/environment.txt
+[?2004l                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
+ max_parallel_workers_per_gather 
+---------------------------------
+ 2
+(1 row)
+
+ random_page_cost 
+------------------
+ 4
+(1 row)
+
+ effective_cache_size 
+----------------------
+ 4GB
+(1 row)
+
+ table_size | indexes_size 
+------------+--------------
+ 309 MB     | 290 MB
+(1 row)
+
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mdocker exec -i csci695-postgres psql -U postgres -d taxi_research --csv < sql/selectivity.sql > results/selectivity.csv[27m
+[7mcat results/selectivity.csv[27m[A[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ docker exec -i csci695-postgres psql -U postgres -d taxi_research --csv < sql/selectivity.sql > results/selectivity.csv
+cat results/selectivity.csv
+[?2004ltotal_trips,zone_132_trips,matching_percent
+3475226,146137,4.21
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mpython scripts/analyze_results.py[27mpython scripts/analyze_results.py
+[?2004l       baseline_ms  indexed_ms   speedup  reduction_pct
+query                                                  
+Q1         219.512      20.436    10.741         90.690
+Q2         218.919       0.974   224.763         99.555
+Q3         222.347       2.966    74.965         98.666
+Q4         251.174     255.012     0.985         -1.528
+Q5         247.226       0.152  1626.487         99.939
+
+Median shared-buffer activity:
+                shared_hits  shared_reads
+query stage                              
+Q1    baseline       2944.0       36576.0
+      indexed         128.0           0.0
+Q2    baseline       3520.0       36000.0
+      indexed         598.0           0.0
+Q3    baseline       4096.0       35424.0
+      indexed        1066.0           0.0
+Q4    baseline       4675.0       34848.0
+      indexed           2.0       30137.0
+Q5    baseline       5374.0       34272.0
+      indexed          96.0           0.0
+
+Timing variability (milliseconds):
+                    min   median      max     std
+query stage                                      
+Q1    baseline  200.184  219.512  240.092  15.457
+      indexed    16.533   20.436   36.805   8.197
+Q2    baseline  186.953  218.919  305.047  46.337
+      indexed     0.964    0.974    1.661   0.303
+Q3    baseline  197.345  222.347  225.753  13.709
+      indexed     2.944    2.966    4.019   0.471
+Q4    baseline  244.628  251.174  286.356  17.048
+      indexed   249.283  255.012  271.435   8.597
+Q5    baseline  217.520  247.226  274.848  23.931
+      indexed     0.151    0.152    0.192   0.022
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [K[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ [7mzip -r research_results.zip scripts sql results figures[27mzip -r research_results.zip scripts sql results figures
+[?2004l  adding: scripts/ (stored 0%)
+  adding: scripts/prepare_data.py (deflated 52%)
+  adding: scripts/benchmark.py (deflated 52%)
+  adding: scripts/plot_results.py (deflated 58%)
+  adding: scripts/analyze_results.py (deflated 59%)
+  adding: sql/ (stored 0%)
+  adding: sql/selectivity.sql (deflated 48%)
+  adding: sql/environment.sql (deflated 39%)
+  adding: sql/schema.sql (deflated 48%)
+  adding: sql/queries.sql (deflated 57%)
+  adding: sql/indexes.sql (deflated 58%)
+  adding: results/ (stored 0%)
+  adding: results/selectivity.csv (deflated 6%)
+  adding: results/environment.txt (deflated 64%)
+  adding: results/baseline/ (stored 0%)
+  adding: results/baseline/Q1_run4.json (deflated 80%)
+  adding: results/baseline/Q4_run3.json (deflated 80%)
+  adding: results/baseline/Q1_run3.json (deflated 80%)
+  adding: results/baseline/Q4_run5.json (deflated 80%)
+  adding: results/baseline/Q5_run1.json (deflated 80%)
+  adding: results/baseline/Q5_run2.json (deflated 80%)
+  adding: results/baseline/Q4_run2.json (deflated 80%)
+  adding: results/baseline/Q2_run3.json (deflated 80%)
+  adding: results/baseline/Q2_run4.json (deflated 79%)
+  adding: results/baseline/Q1_run2.json (deflated 80%)
+  adding: results/baseline/Q4_run1.json (deflated 80%)
+  adding: results/baseline/Q5_run5.json (deflated 80%)
+  adding: results/baseline/Q2_run5.json (deflated 79%)
+  adding: results/baseline/Q3_run1.json (deflated 79%)
+  adding: results/baseline/Q1_run5.json (deflated 80%)
+  adding: results/baseline/Q3_run5.json (deflated 79%)
+  adding: results/baseline/Q2_run1.json (deflated 79%)
+  adding: results/baseline/Q2_run2.json (deflated 80%)
+  adding: results/baseline/timings.csv (deflated 50%)
+  adding: results/baseline/Q3_run2.json (deflated 79%)
+  adding: results/baseline/Q4_run4.json (deflated 80%)
+  adding: results/baseline/Q5_run3.json (deflated 80%)
+  adding: results/baseline/Q5_run4.json (deflated 80%)
+  adding: results/baseline/Q1_run1.json (deflated 80%)
+  adding: results/baseline/Q3_run4.json (deflated 79%)
+  adding: results/baseline/Q3_run3.json (deflated 79%)
+  adding: results/indexed/ (stored 0%)
+  adding: results/indexed/Q1_run4.json (deflated 72%)
+  adding: results/indexed/Q4_run3.json (deflated 80%)
+  adding: results/indexed/Q1_run3.json (deflated 73%)
+  adding: results/indexed/Q4_run5.json (deflated 80%)
+  adding: results/indexed/Q5_run1.json (deflated 73%)
+  adding: results/indexed/Q5_run2.json (deflated 74%)
+  adding: results/indexed/Q4_run2.json (deflated 80%)
+  adding: results/indexed/Q2_run3.json (deflated 72%)
+  adding: results/indexed/Q2_run4.json (deflated 72%)
+  adding: results/indexed/Q1_run2.json (deflated 72%)
+  adding: results/indexed/Q4_run1.json (deflated 80%)
+  adding: results/indexed/Q5_run5.json (deflated 73%)
+  adding: results/indexed/Q2_run5.json (deflated 72%)
+  adding: results/indexed/Q3_run1.json (deflated 77%)
+  adding: results/indexed/Q1_run5.json (deflated 73%)
+  adding: results/indexed/Q3_run5.json (deflated 77%)
+  adding: results/indexed/Q2_run1.json (deflated 72%)
+  adding: results/indexed/Q2_run2.json (deflated 72%)
+  adding: results/indexed/timings.csv (deflated 51%)
+  adding: results/indexed/Q3_run2.json (deflated 77%)
+  adding: results/indexed/Q4_run4.json (deflated 80%)
+  adding: results/indexed/Q5_run3.json (deflated 73%)
+  adding: results/indexed/Q5_run4.json (deflated 74%)
+  adding: results/indexed/Q1_run1.json (deflated 73%)
+  adding: results/indexed/Q3_run4.json (deflated 77%)
+  adding: results/indexed/Q3_run3.json (deflated 77%)
+  adding: results/comparison.csv (deflated 35%)
+  adding: results/buffers.csv (deflated 49%)
+  adding: results/index_sizes.csv (deflated 29%)
+  adding: results/timing_variability.csv (deflated 45%)
+  adding: figures/ (stored 0%)
+  adding: figures/query_times.pdf (deflated 29%)
+  adding: figures/index_sizes.png (deflated 23%)
+  adding: figures/buffer_activity.png (deflated 27%)
+  adding: figures/buffer_activity.pdf (deflated 31%)
+  adding: figures/index_sizes.pdf (deflated 30%)
+  adding: figures/query_times.png (deflated 26%)
+[?2004h[0;32m@DineshSunny [0m➜ [1;34m/workspaces/CSCI695_ResearchPaper [0;36m([1;31mmain[0;36m) [0m$ exit
+[?2004lexit
+
+Script done on 2026-12-04 12:38:28+00:00 [COMMAND_EXIT_CODE="0"]

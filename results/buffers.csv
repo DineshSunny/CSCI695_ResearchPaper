@@ -1,0 +1,11 @@
+query,stage,shared_hits,shared_reads
+Q1,baseline,2944.0,36576.0
+Q1,indexed,128.0,0.0
+Q2,baseline,3520.0,36000.0
+Q2,indexed,598.0,0.0
+Q3,baseline,4096.0,35424.0
+Q3,indexed,1066.0,0.0
+Q4,baseline,4675.0,34848.0
+Q4,indexed,2.0,30137.0
+Q5,baseline,5374.0,34272.0
+Q5,indexed,96.0,0.0
